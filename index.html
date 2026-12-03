@@ -298,6 +298,7 @@
   }
   window.addEventListener('hashchange',function(){show(location.hash.slice(1));});
   show(location.hash.slice(1));
+  window.addEventListener('load',function(){ setTimeout(function(){window.scrollTo(0,0);},0); });
 
   /* rotating role line */
   var phrases=['Generative AI and LLM systems','RAG pipelines with LLM-as-Judge evaluation','Text-to-SQL for business users','Agentic workflows on Databricks and AWS','PySpark data pipelines at scale'];
