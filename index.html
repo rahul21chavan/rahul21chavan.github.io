@@ -26,106 +26,148 @@
  "alumniOf":{"@type":"CollegeOrUniversity","name":"SKN Sinhgad College of Engineering"}}
 </script>
 <style>
-  :root { --bg:#f6f7f9; --fg:#1b2230; --muted:#5b6475; --accent:#1a5fb4; --accent-fg:#fff; --card:#fff; --line:#e2e5eb; --chip:#e8eef8; --chip-fg:#1d3f75; --shadow:0 1px 3px rgba(20,30,50,.08); }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg:#0f141c; --fg:#e7eaf0; --muted:#98a2b3; --accent:#6aa5f0; --accent-fg:#0b1220; --card:#171e29; --line:#262f3d; --chip:#1f2c44; --chip-fg:#b9d2fb; --shadow:none; }
-  }
+  :root { --bg:#f3f5fa; --fg:#0e1628; --muted:#556079; --accent:#2f5bff; --accent-fg:#fff; --mint:#0fb39a; --card:#fff; --line:#dde2ee; --chip:#e8edfc; --chip-fg:#1f3a9e; --glow:rgba(47,91,255,.18); color-scheme:light; }
+  [data-theme="dark"] { --bg:#0a101c; --fg:#e8edf7; --muted:#9aa6bf; --accent:#7aa2ff; --accent-fg:#0a101c; --mint:#3ddbc0; --card:#111a2c; --line:#222e47; --chip:#192544; --chip-fg:#bcd0ff; --glow:rgba(122,162,255,.2); color-scheme:dark; }
   * { box-sizing:border-box; }
-  html { scroll-behavior:smooth; scroll-padding-top:70px; }
-  body { margin:0; font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--fg); line-height:1.65; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; font-family:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--fg); line-height:1.65; min-height:100vh; display:flex; flex-direction:column; transition:background .3s,color .3s; }
+  body::before { content:""; position:fixed; inset:0; z-index:-1; background:radial-gradient(60rem 30rem at 50% -10%,var(--glow),transparent 70%); pointer-events:none; }
   a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
-  .skip { position:absolute; left:-999px; } .skip:focus { left:10px; top:10px; background:var(--card); padding:8px 12px; z-index:20; }
-  header.nav { position:sticky; top:0; background:color-mix(in srgb,var(--bg) 92%,transparent); border-bottom:1px solid var(--line); backdrop-filter:blur(8px); z-index:10; }
-  nav { max-width:920px; margin:auto; padding:12px 20px; display:flex; gap:18px; flex-wrap:wrap; font-size:14.5px; align-items:center; }
-  nav .brand { font-weight:700; margin-right:auto; color:var(--fg); font-size:16px; }
-  nav a.active { font-weight:700; }
-  main { max-width:920px; margin:auto; padding:0 20px 60px; }
-  .hero { display:flex; gap:32px; align-items:center; padding:44px 0 20px; flex-wrap:wrap; }
-  .photo { width:170px; height:170px; border-radius:50%; overflow:hidden; flex:none; border:4px solid var(--card); box-shadow:0 2px 12px rgba(0,0,0,.18); }
+  :focus-visible { outline:3px solid var(--accent); outline-offset:2px; border-radius:6px; }
+  .skip { position:absolute; left:-999px; } .skip:focus { left:10px; top:10px; background:var(--card); padding:8px 12px; z-index:50; }
+
+  /* menu bar */
+  header.nav { position:sticky; top:0; z-index:20; padding:10px 12px; background:color-mix(in srgb,var(--bg) 80%,transparent); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+  .navwrap { max-width:980px; margin:auto; display:flex; align-items:center; gap:10px; }
+  nav { flex:1; min-width:0; display:flex; gap:6px; overflow-x:auto; scroll-snap-type:x proximity; scrollbar-width:none; padding:2px; justify-content:center; }
+  nav::-webkit-scrollbar { display:none; }
+  nav a { flex:none; scroll-snap-align:center; padding:8px 15px; border-radius:999px; color:var(--fg); font-size:14.5px; font-weight:500; white-space:nowrap; transition:background .2s,color .2s; }
+  nav a:hover { background:var(--chip); text-decoration:none; }
+  nav a[aria-current="page"] { background:var(--accent); color:var(--accent-fg); font-weight:700; }
+  #theme { flex:none; width:38px; height:38px; border-radius:50%; border:1px solid var(--line); background:var(--card); color:var(--fg); font-size:17px; cursor:pointer; }
+  @media (max-width:760px) { nav { justify-content:flex-start; } }
+
+  main { width:100%; max-width:980px; margin:auto; padding:0 18px 56px; flex:1; }
+  .view { padding-top:30px; }
+  .view.enter { animation:enter .35s ease both; }
+  @keyframes enter { from { opacity:0; transform:translateY(10px); } }
+
+  /* landing (centered) */
+  .hero { text-align:center; padding:36px 0 8px; display:flex; flex-direction:column; align-items:center; }
+  .photo { width:176px; height:176px; border-radius:50%; padding:5px; background:conic-gradient(from 0deg,var(--accent),var(--mint),var(--accent)); animation:spin 9s linear infinite; }
+  .photo > div { width:100%; height:100%; border-radius:50%; overflow:hidden; background:var(--bg); border:4px solid var(--bg); animation:spin 9s linear infinite reverse; }
   .photo img { width:100%; height:100%; object-fit:cover; object-position:50% 35%; display:block; }
-  h1 { margin:0; font-size:2.3rem; line-height:1.2; }
-  .role { color:var(--muted); margin:4px 0 4px; font-size:1.08rem; }
-  .badge { display:inline-flex; align-items:center; gap:8px; background:#e6f6ec; color:#14663a; border:1px solid #b7e2c7; padding:4px 12px; border-radius:16px; font-size:13.5px; font-weight:600; margin:0 0 10px; }
-  .badge i { width:8px; height:8px; border-radius:50%; background:#22a355; display:inline-block; animation:pulse 2s infinite; }
-  @keyframes pulse { 50% { opacity:.35; } }
-  @media (prefers-color-scheme: dark) { .badge { background:#12301f; color:#7fe0a5; border-color:#1f5a38; } }
-  .loc { color:var(--muted); font-size:.95rem; margin:0 0 14px; }
-  .btns { display:flex; gap:10px; flex-wrap:wrap; }
-  .btn { display:inline-flex; align-items:center; gap:6px; padding:9px 16px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--fg); font-size:14.5px; font-weight:500; box-shadow:var(--shadow); }
-  .btn:hover { text-decoration:none; border-color:var(--accent); }
-  .btn.primary { background:var(--accent); color:var(--accent-fg); border-color:var(--accent); font-weight:600; }
-  .metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:22px 0 0; }
-  .metric { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 12px; text-align:center; box-shadow:var(--shadow); }
-  .metric b { display:block; font-size:1.6rem; color:var(--accent); line-height:1.2; }
-  .metric span { font-size:.85rem; color:var(--muted); }
-  section { padding-top:38px; }
-  h2 { font-size:1.05rem; text-transform:uppercase; letter-spacing:.08em; border-bottom:2px solid var(--line); padding-bottom:6px; margin:0 0 16px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 20px; margin-bottom:14px; box-shadow:var(--shadow); }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  h1 { margin:20px 0 4px; font-size:clamp(2.4rem,7vw,4rem); line-height:1.05; font-weight:800; letter-spacing:-.025em; }
+  .role { margin:0; color:var(--muted); font-size:1.1rem; }
+  .rotator { margin:6px 0 14px; min-height:2.1em; font-size:clamp(1.15rem,3.4vw,1.5rem); font-weight:700; color:var(--accent); transition:opacity .35s; }
+  .rotator.out { opacity:0; }
+  .badge { display:inline-flex; align-items:center; gap:8px; background:#e6f6ec; color:#14663a; border:1px solid #b7e2c7; padding:4px 13px; border-radius:16px; font-size:13.5px; font-weight:600; margin:0 0 12px; }
+  .badge i { width:8px; height:8px; border-radius:50%; background:#22a355; animation:pulse 2s infinite; }
+  @keyframes pulse { 50% { opacity:.3; transform:scale(.8); } }
+  [data-theme="dark"] .badge { background:#12301f; color:#7fe0a5; border-color:#1f5a38; }
+  .loc { color:var(--muted); margin:0 0 18px; }
+  .btns { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
+  .btn { display:inline-flex; align-items:center; gap:6px; padding:10px 18px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--fg); font-size:14.5px; font-weight:600; transition:transform .15s,border-color .15s; }
+  .btn:hover { text-decoration:none; border-color:var(--accent); transform:translateY(-2px); }
+  .btn.primary { background:var(--accent); color:var(--accent-fg); border-color:var(--accent); }
+  .metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(138px,1fr)); gap:12px; margin:30px 0 0; text-align:center; }
+  .metric { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 10px; }
+  .metric b { display:block; font-size:1.8rem; line-height:1.15; color:var(--accent); font-variant-numeric:tabular-nums; }
+  .metric span { font-size:.84rem; color:var(--muted); display:block; line-height:1.35; }
+
+  /* RAG pipeline strip */
+  .pipe { margin:34px auto 0; max-width:640px; text-align:center; }
+  .pipe svg { width:100%; height:auto; display:block; }
+  .pipe .rail { stroke:var(--line); stroke-width:2; stroke-dasharray:5 6; }
+  .pipe .st { fill:var(--card); stroke:var(--line); stroke-width:2; transition:fill .25s,stroke .25s; }
+  .pipe .st.on { fill:var(--accent); stroke:var(--accent); }
+  .pipe text { fill:var(--muted); font-size:13px; font-family:inherit; text-anchor:middle; }
+  .pipe .pk { fill:var(--mint); }
+  .pipe p { margin:4px 0 0; color:var(--muted); font-size:.92rem; }
+
+  /* shared content */
+  h2 { font-size:1.7rem; line-height:1.2; letter-spacing:-.01em; margin:0 0 18px; }
+  h2.sub { font-size:1.25rem; margin-top:32px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 22px; margin-bottom:14px; transition:border-color .2s,transform .2s; }
+  .card:hover { border-color:var(--accent); }
   .card h3 { margin:0; font-size:1.08rem; }
   .card .m { color:var(--muted); font-size:.9rem; margin-bottom:6px; }
   .card ul { margin:8px 0 0; padding-left:20px; } .card li { margin-bottom:5px; }
   .timeline { border-left:3px solid var(--line); margin-left:6px; padding-left:20px; }
   .timeline .card { position:relative; }
-  .timeline .card::before { content:""; position:absolute; left:-30px; top:22px; width:13px; height:13px; border-radius:50%; background:var(--accent); border:3px solid var(--bg); }
-  .chips { display:flex; gap:8px; flex-wrap:wrap; padding:0; margin:6px 0 0; list-style:none; }
-  .chips li { background:var(--chip); color:var(--chip-fg); padding:3px 12px; border-radius:14px; font-size:13.5px; margin:0; }
-  .skillgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:14px; }
-  .skillgrid .card { margin:0; } .skillgrid h3 { font-size:.95rem; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+  .timeline .card::before { content:""; position:absolute; left:-31px; top:24px; width:13px; height:13px; border-radius:50%; background:var(--accent); border:3px solid var(--bg); }
+  ul.chips { display:flex; gap:8px; flex-wrap:wrap; padding:0; margin:8px 0 0; list-style:none; }
+  .chips li { background:var(--chip); color:var(--chip-fg); padding:3px 12px; border-radius:999px; font-size:13.5px; margin:0; }
+  .skillgrid,.repos { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:14px; }
+  .skillgrid .card,.repos .card { margin:0; } .skillgrid h3 { font-size:1rem; }
+  .repos p { margin:6px 0 0; color:var(--muted); font-size:.93rem; }
   .certs { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; }
-  .cert { display:flex; gap:12px; align-items:center; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 14px; box-shadow:var(--shadow); }
-  .cert i { font-style:normal; font-size:1.5rem; } .cert b { display:block; font-size:.97rem; } .cert span { color:var(--muted); font-size:.85rem; }
-  .repos { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:14px; }
-  .repos .card { margin:0; } .repos p { margin:6px 0 0; color:var(--muted); font-size:.93rem; }
-  .contact { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
-  .contact .card { margin:0; } .contact .card b { display:block; color:var(--muted); font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; }
-  #top-btn { position:fixed; right:18px; bottom:18px; width:42px; height:42px; border-radius:50%; border:0; background:var(--accent); color:var(--accent-fg); font-size:20px; cursor:pointer; display:none; box-shadow:0 2px 8px rgba(0,0,0,.25); }
-  footer { text-align:center; color:var(--muted); font-size:13px; padding:26px; border-top:1px solid var(--line); }
-  @media print { header.nav, #top-btn, .btns, .skip { display:none !important; } body { background:#fff; color:#000; } .card, .metric, .cert { box-shadow:none; break-inside:avoid; } }
+  .cert { display:flex; gap:12px; align-items:center; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+  .cert i { font-style:normal; font-size:1.6rem; } .cert b { display:block; } .cert span { color:var(--muted); font-size:.86rem; }
+  .center { text-align:center; }
+  .center .card { text-align:center; }
+  .contact { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; }
+  .contact .card { margin:0; word-break:break-word; } .contact .card b { display:block; color:var(--muted); font-size:.9rem; font-weight:600; }
+  footer { text-align:center; color:var(--muted); font-size:13px; padding:22px; border-top:1px solid var(--line); }
+  @media (max-width:520px) { .btn { flex:1 1 100%; justify-content:center; } .card { padding:16px; } .timeline { padding-left:16px; } .timeline .card::before { left:-27px; } }
+  @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important; } }
+  @media print { header.nav,.skip,.btns,.pipe { display:none !important; } .view { display:block !important; } body { background:#fff; color:#000; } body::before { display:none; } .card,.metric,.cert { break-inside:avoid; } }
 </style>
 </head>
 <body>
-<a class="skip" href="#about">Skip to content</a>
-<header class="nav"><nav aria-label="Main">
-  <a class="brand" href="#top">Rahul Chavan</a>
-  <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#certs">Certifications</a><a href="#education">Education</a><a href="#contact">Contact</a>
-</nav></header>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="navwrap">
+  <nav aria-label="Main" id="menu">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#certs">Certifications</a><a href="#education">Education</a><a href="#contact">Contact</a>
+  </nav>
+  <button id="theme" type="button" aria-label="Switch light or dark theme">◐</button>
+</div></header>
 
-<main id="top">
+<main id="main">
+<section class="view" id="home">
   <div class="hero">
-    <div class="photo"><img src="photo.jpg?v=2" alt="Portrait of Rahul Chavan" width="170" height="170"></div>
-    <div>
-      <h1>Rahul Chavan</h1>
-      <span class="badge"><i></i>Open to new opportunities</span>
-      <p class="role">AI Engineer · Data Scientist at Tredence Inc.</p>
-      <p class="loc">📍 Pune, Maharashtra, India</p>
-      <div class="btns">
-        <a class="btn primary" href="Rahul_Chavan_AI_Engineer_CV.pdf" download>⬇ Download CV</a>
-        <a class="btn" href="mailto:rcchavan663@gmail.com">✉ rcchavan663@gmail.com</a>
-        <a class="btn" href="tel:+918554938009">📞 +91 85549 38009</a>
-        <a class="btn" href="https://linkedin.com/in/rahulchavan01" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn" href="https://github.com/rahul21chavan" target="_blank" rel="noopener">GitHub</a>
-      </div>
+    <div class="photo"><div><img src="photo.jpg?v=2" alt="Portrait of Rahul Chavan" width="176" height="176"></div></div>
+    <h1>Rahul Chavan</h1>
+    <p class="role">AI Engineer · Data Scientist at Tredence Inc.</p>
+    <p class="rotator" id="rotator" aria-live="off">Generative AI and LLM systems</p>
+    <span class="badge"><i></i>Open to new opportunities</span>
+    <p class="loc">📍 Pune, Maharashtra, India</p>
+    <div class="btns">
+      <a class="btn primary" href="Rahul_Chavan_AI_Engineer_CV.pdf" download>⬇ Download CV</a>
+      <a class="btn" href="mailto:rcchavan663@gmail.com">✉ Email me</a>
+      <a class="btn" href="tel:+918554938009">📞 Call</a>
+      <a class="btn" href="https://linkedin.com/in/rahulchavan01" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/rahul21chavan" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
-
   <div class="metrics" aria-label="Key highlights">
-    <div class="metric"><b>3+</b><span>years of experience</span></div>
-    <div class="metric"><b>50+</b><span>business users on Text-to-SQL platform</span></div>
-    <div class="metric"><b>~85%</b><span>SQL accuracy on benchmark set</span></div>
-    <div class="metric"><b>~60%</b><span>less manual review via LLM-as-Judge</span></div>
-    <div class="metric"><b>10M+</b><span>records processed daily (PySpark)</span></div>
-    <div class="metric"><b>4</b><span>cloud &amp; data certifications earned</span></div>
+    <div class="metric"><b data-n="3" data-s="+">3+</b><span>years of experience</span></div>
+    <div class="metric"><b data-n="50" data-s="+">50+</b><span>business users on Text-to-SQL platform</span></div>
+    <div class="metric"><b data-p="~" data-n="85" data-s="%">~85%</b><span>SQL accuracy on benchmark set</span></div>
+    <div class="metric"><b data-p="~" data-n="60" data-s="%">~60%</b><span>less manual review via LLM-as-Judge</span></div>
+    <div class="metric"><b data-n="10" data-s="M+">10M+</b><span>records processed daily (PySpark)</span></div>
+    <div class="metric"><b data-n="4" data-s="">4</b><span>cloud &amp; data certifications earned</span></div>
   </div>
+  <div class="pipe" aria-hidden="true">
+    <svg viewBox="0 0 600 84" role="img">
+      <line class="rail" x1="60" y1="30" x2="540" y2="30"/>
+      <circle class="st" cx="60" cy="30" r="12"/><circle class="st" cx="220" cy="30" r="12"/><circle class="st" cx="380" cy="30" r="12"/><circle class="st" cx="540" cy="30" r="12"/>
+      <text x="60" y="68">Ingest</text><text x="220" y="68">Embed</text><text x="380" y="68">Retrieve</text><text x="540" y="68">Generate</text>
+      <circle class="pk" r="5" cx="60" cy="30"/><circle class="pk" r="5" cx="60" cy="30"/><circle class="pk" r="5" cx="60" cy="30"/>
+    </svg>
+    <p>How I build retrieval-augmented generation systems, from raw data to a grounded answer.</p>
+  </div>
+</section>
 
-  <section id="about">
+<section class="view" id="about">
     <h2>About</h2>
     <p>I am an AI Engineer with 3+ years of experience taking Generative AI and data solutions from prototype to production on Databricks, AWS and Azure. I built DGChat, an enterprise Text-to-SQL platform, and have shipped RAG pipelines, LLM-as-Judge evaluation and agentic workflows. I work hands-on with LLM fine-tuning (SageMaker, Vertex AI), LangChain and LangGraph, on top of a strong PySpark data engineering foundation.</p>
     <ul class="chips">
       <li>Generative AI</li><li>LLMs</li><li>RAG</li><li>Text-to-SQL</li><li>Agentic AI</li><li>LLM Evaluation</li><li>LLM Fine-tuning</li><li>Data Engineering</li>
     </ul>
   </section>
-
-  <section id="experience">
+<section class="view" id="experience">
     <h2>Experience</h2>
     <div class="timeline">
       <div class="card">
@@ -153,8 +195,7 @@
       </div>
     </div>
   </section>
-
-  <section id="projects">
+<section class="view" id="projects">
     <h2>Selected Projects</h2>
     <div class="card"><h3>Tredence Inc.</h3><div class="m">2025 – present</div>
       Enterprise Text-to-SQL platform for 50+ business users to query high-volume mining data in plain English, at ~85% SQL accuracy on a benchmark set.</div>
@@ -165,7 +206,7 @@
     <div class="card"><h3>LTM (formerly LTIMindtree)</h3><div class="m">2023 – 2025</div>
       Fine-tuned LLMs on AWS SageMaker and GCP Vertex AI for domain-specific Generative AI use cases.</div>
 
-    <h2 style="margin-top:30px">Open-Source &amp; Personal Work (GitHub)</h2>
+    <h2 class="sub">Open-Source &amp; Personal Work (GitHub)</h2>
     <div class="repos">
       <div class="card"><h3><a href="https://github.com/rahul21chavan/MediBot-AI-Health-Assistant" target="_blank" rel="noopener">MediBot AI Health Assistant</a></h3><p>AI health assistant chatbot built in Python.</p><ul class="chips"><li>Python</li><li>GenAI</li></ul></div>
       <div class="card"><h3><a href="https://github.com/rahul21chavan/deepseek-pdf-assistant" target="_blank" rel="noopener">DeepSeek PDF Assistant</a></h3><p>Question-answering assistant over PDF documents using an LLM.</p><ul class="chips"><li>Python</li><li>LLM</li><li>RAG</li></ul></div>
@@ -174,10 +215,9 @@
       <div class="card"><h3><a href="https://github.com/rahul21chavan/Generative_ai_apps" target="_blank" rel="noopener">Generative AI Apps</a></h3><p>Collection of Generative AI application notebooks.</p><ul class="chips"><li>Jupyter</li><li>GenAI</li></ul></div>
       <div class="card"><h3><a href="https://github.com/rahul21chavan/Agentic-Framework-Docs" target="_blank" rel="noopener">Agentic Framework Docs</a></h3><p>Notes and documentation on agentic AI frameworks.</p><ul class="chips"><li>Agentic AI</li></ul></div>
     </div>
-    <p style="margin-top:14px"><a href="https://github.com/rahul21chavan?tab=repositories" target="_blank" rel="noopener">See all repositories on GitHub →</a></p>
+    <p style="margin-top:16px"><a href="https://github.com/rahul21chavan?tab=repositories" target="_blank" rel="noopener">See all repositories on GitHub →</a></p>
   </section>
-
-  <section id="skills">
+<section class="view" id="skills">
     <h2>Technical Skills</h2>
     <div class="skillgrid">
       <div class="card"><h3>Generative AI &amp; LLMs</h3><ul class="chips"><li>RAG Pipelines</li><li>Text-to-SQL</li><li>LLM Fine-tuning</li><li>LLM-as-Judge</li><li>Agentic AI</li><li>Chatbots</li></ul></div>
@@ -188,8 +228,7 @@
       <div class="card"><h3>ML &amp; Analytics</h3><ul class="chips"><li>Forecasting</li><li>Predictive Modelling</li><li>Databricks AI/BI Dashboards</li><li>Amazon QuickSight</li></ul></div>
     </div>
   </section>
-
-  <section id="certs">
+<section class="view" id="certs">
     <h2>Certifications</h2>
     <div class="certs">
       <div class="cert"><i>🏅</i><div><b>Generative AI Engineer Associate</b><span>Databricks Certified</span></div></div>
@@ -198,16 +237,14 @@
       <div class="cert"><i>🏅</i><div><b>Data Engineer Associate</b><span>Databricks Certified · Earned Sep 2024 · Expired Sep 2026</span></div></div>
     </div>
   </section>
-
-  <section id="education">
+<section class="view center" id="education">
     <h2>Education</h2>
     <div class="card"><h3>B.Tech, Civil Engineering · CGPA 9.8 / 10</h3>
       <div class="m">SKN Sinhgad College of Engineering, Pandharpur, Maharashtra · Jul 2018 – Aug 2022</div></div>
     <div class="card"><h3>Higher Secondary Certificate (HSC) · 77.78%</h3>
       <div class="m">Maharashtra State Board, Pune · Jun 2017 – Jun 2018</div></div>
   </section>
-
-  <section id="contact">
+<section class="view center" id="contact">
     <h2>Contact</h2>
     <div class="contact">
       <div class="card"><b>Email</b><a href="mailto:rcchavan663@gmail.com">rcchavan663@gmail.com</a></div>
@@ -216,16 +253,55 @@
       <div class="card"><b>GitHub</b><a href="https://github.com/rahul21chavan" target="_blank" rel="noopener">github.com/rahul21chavan</a></div>
       <div class="card"><b>Location</b>Pune, Maharashtra, India</div>
     </div>
-    <p style="margin-top:18px"><a class="btn primary" href="Rahul_Chavan_AI_Engineer_CV.pdf" download>⬇ Download my CV (PDF)</a></p>
+    <p style="margin-top:22px"><a class="btn primary" href="Rahul_Chavan_AI_Engineer_CV.pdf" download>⬇ Download my CV (PDF)</a></p>
   </section>
 </main>
-<button id="top-btn" aria-label="Back to top" onclick="window.scrollTo({top:0})">↑</button>
 <footer>© 2026 Rahul Chavan · Built with HTML &amp; CSS · Hosted on GitHub Pages</footer>
 <script>
-  const tb=document.getElementById('top-btn');
-  addEventListener('scroll',()=>{tb.style.display=scrollY>400?'block':'none';
-    let cur='';document.querySelectorAll('main section[id]').forEach(s=>{if(s.getBoundingClientRect().top<120)cur=s.id});
-    document.querySelectorAll('nav a[href^="#"]').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));});
+(function(){
+  var views=[].slice.call(document.querySelectorAll('.view')), links=[].slice.call(document.querySelectorAll('#menu a'));
+  var titles={home:'Rahul Chavan – AI Engineer | Generative AI, LLMs, RAG'}, base=' – Rahul Chavan';
+  var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function countUp(){
+    document.querySelectorAll('.metric b').forEach(function(el){
+      var n=+el.dataset.n, p=el.dataset.p||'', s=el.dataset.s||'';
+      if(rm){el.textContent=p+n+s;return;}
+      var t0=null; (function f(t){ if(!t0)t0=t; var k=Math.min((t-t0)/900,1), v=Math.round(n*(1-Math.pow(1-k,3))); el.textContent=p+v+s; if(k<1)requestAnimationFrame(f); })(performance.now());
+    });
+  }
+  function show(id){
+    if(!id||!document.getElementById(id)) id='home';
+    views.forEach(function(v){ var on=v.id===id; v.hidden=!on; v.classList.remove('enter'); if(on&&!rm){void v.offsetWidth; v.classList.add('enter');} });
+    links.forEach(function(a){ var on=a.getAttribute('href')==='#'+id; if(on){a.setAttribute('aria-current','page'); a.scrollIntoView({inline:'center',block:'nearest',behavior:rm?'auto':'smooth'});} else a.removeAttribute('aria-current'); });
+    var h=document.querySelector('#'+id+' h2'); document.title=id==='home'?titles.home:((h?h.textContent:id)+base);
+    window.scrollTo(0,0);
+    if(id==='home') countUp();
+  }
+  window.addEventListener('hashchange',function(){show(location.hash.slice(1));});
+  show(location.hash.slice(1));
+
+  /* rotating role line */
+  var phrases=['Generative AI and LLM systems','RAG pipelines with LLM-as-Judge evaluation','Text-to-SQL for business users','Agentic workflows on Databricks and AWS','PySpark data pipelines at scale'];
+  var rot=document.getElementById('rotator'), i=0;
+  if(!rm) setInterval(function(){ rot.classList.add('out'); setTimeout(function(){ i=(i+1)%phrases.length; rot.textContent=phrases[i]; rot.classList.remove('out'); },350); },2800);
+
+  /* pipeline packets */
+  var pk=[].slice.call(document.querySelectorAll('.pk')), st=[].slice.call(document.querySelectorAll('.st')), xs=[60,220,380,540];
+  function place(t){
+    var lit=[false,false,false,false];
+    pk.forEach(function(c,k){ var ph=((t/5200)+k/pk.length)%1, x=60+480*ph; c.setAttribute('cx',x); xs.forEach(function(sx,j){ if(Math.abs(x-sx)<16)lit[j]=true; }); });
+    st.forEach(function(s,j){ s.classList.toggle('on',lit[j]); });
+  }
+  if(rm){ pk.forEach(function(c,k){c.setAttribute('cx',[140,300,460][k]);}); } else { (function loop(t){ place(t); requestAnimationFrame(loop); })(0); }
+
+  /* theme */
+  var root=document.documentElement, btn=document.getElementById('theme'), saved=null;
+  try{ saved=localStorage.getItem('theme'); }catch(e){}
+  var dark=saved?saved==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;
+  function apply(){ root.setAttribute('data-theme',dark?'dark':'light'); }
+  apply();
+  btn.addEventListener('click',function(){ dark=!dark; apply(); try{localStorage.setItem('theme',dark?'dark':'light');}catch(e){} });
+})();
 </script>
 </body>
 </html>
