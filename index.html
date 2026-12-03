@@ -291,7 +291,7 @@
   function show(id){
     if(!id||!document.getElementById(id)) id='home';
     views.forEach(function(v){ var on=v.id===id; v.hidden=!on; v.classList.remove('enter'); if(on&&!rm){void v.offsetWidth; v.classList.add('enter');} });
-    links.forEach(function(a){ var on=a.getAttribute('href')==='#'+id; if(on){a.setAttribute('aria-current','page'); a.scrollIntoView({inline:'center',block:'nearest',behavior:rm?'auto':'smooth'});} else a.removeAttribute('aria-current'); });
+    links.forEach(function(a){ var on=a.getAttribute('href')==='#'+id; if(on){a.setAttribute('aria-current','page'); var nv=document.getElementById('menu'); nv.scrollTo({left:a.offsetLeft-(nv.clientWidth-a.offsetWidth)/2,behavior:rm?'auto':'smooth'});} else a.removeAttribute('aria-current'); });
     var h=document.querySelector('#'+id+' h2'); document.title=id==='home'?titles.home:((h?h.textContent:id)+base);
     window.scrollTo(0,0);
     if(id==='home') countUp();
