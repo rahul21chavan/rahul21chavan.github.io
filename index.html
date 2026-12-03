@@ -45,6 +45,10 @@
   .photo img { width:100%; height:100%; object-fit:cover; object-position:50% 35%; display:block; }
   h1 { margin:0; font-size:2.3rem; line-height:1.2; }
   .role { color:var(--muted); margin:4px 0 4px; font-size:1.08rem; }
+  .badge { display:inline-flex; align-items:center; gap:8px; background:#e6f6ec; color:#14663a; border:1px solid #b7e2c7; padding:4px 12px; border-radius:16px; font-size:13.5px; font-weight:600; margin:0 0 10px; }
+  .badge i { width:8px; height:8px; border-radius:50%; background:#22a355; display:inline-block; animation:pulse 2s infinite; }
+  @keyframes pulse { 50% { opacity:.35; } }
+  @media (prefers-color-scheme: dark) { .badge { background:#12301f; color:#7fe0a5; border-color:#1f5a38; } }
   .loc { color:var(--muted); font-size:.95rem; margin:0 0 14px; }
   .btns { display:flex; gap:10px; flex-wrap:wrap; }
   .btn { display:inline-flex; align-items:center; gap:6px; padding:9px 16px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--fg); font-size:14.5px; font-weight:500; box-shadow:var(--shadow); }
@@ -91,6 +95,7 @@
     <div class="photo"><img src="photo.jpg?v=2" alt="Portrait of Rahul Chavan" width="170" height="170"></div>
     <div>
       <h1>Rahul Chavan</h1>
+      <span class="badge"><i></i>Open to new opportunities</span>
       <p class="role">AI Engineer · Data Scientist at Tredence Inc.</p>
       <p class="loc">📍 Pune, Maharashtra, India</p>
       <div class="btns">
