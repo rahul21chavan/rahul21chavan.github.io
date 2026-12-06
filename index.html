@@ -156,10 +156,11 @@
   <a href="#about" style="--i:1">About</a>
   <a href="#experience" style="--i:2">Experience</a>
   <a href="#projects" style="--i:3">Projects</a>
-  <a href="#skills" style="--i:4">Skills</a>
-  <a href="#certs" style="--i:5">Certifications</a>
-  <a href="#education" style="--i:6">Education</a>
-  <a href="#contact" style="--i:7">Contact</a>
+  <a href="#case-studies" style="--i:4">Case Studies</a>
+  <a href="#skills" style="--i:5">Skills</a>
+  <a href="#certs" style="--i:6">Certifications</a>
+  <a href="#education" style="--i:7">Education</a>
+  <a href="#contact" style="--i:8">Contact</a>
 </nav>
 <div id="scrim" hidden></div>
 
@@ -281,14 +282,24 @@
 
     <h2 class="sub">Open-Source &amp; Personal Work (GitHub)</h2>
     <div class="repos">
+      <div class="card"><h3><a href="https://github.com/rahul21chavan/sas-to-pyspark-agent" target="_blank" rel="noopener">SAS to PySpark Agent</a></h3><p>Multi-agent converter: rule-based translation plus Gemini, with review flags. Tested in CI.</p><ul class="chips"><li>PySpark</li><li>Agents</li><li>Gemini</li></ul></div>
+      <div class="card"><h3><a href="https://github.com/rahul21chavan/sas-lineage-extractor" target="_blank" rel="noopener">SAS Lineage Extractor</a></h3><p>Maps dataset lineage across SAS programs, with a dependency graph and Excel/PDF export.</p><ul class="chips"><li>Python</li><li>Streamlit</li><li>Graphviz</li></ul></div>
+      <div class="card"><h3><a href="https://github.com/rahul21chavan/databricks-azure-ai-foundry" target="_blank" rel="noopener">Databricks + Azure AI Foundry</a></h3><p>Tested template for calling Azure AI Foundry agents from Databricks Jobs.</p><ul class="chips"><li>Databricks</li><li>Azure</li><li>LLM</li></ul></div>
       <div class="card"><h3><a href="https://github.com/rahul21chavan/MediBot-AI-Health-Assistant" target="_blank" rel="noopener">MediBot AI Health Assistant</a></h3><p>AI health assistant chatbot built in Python.</p><ul class="chips"><li>Python</li><li>GenAI</li></ul></div>
       <div class="card"><h3><a href="https://github.com/rahul21chavan/deepseek-pdf-assistant" target="_blank" rel="noopener">DeepSeek PDF Assistant</a></h3><p>Question-answering assistant over PDF documents using an LLM.</p><ul class="chips"><li>Python</li><li>LLM</li><li>RAG</li></ul></div>
       <div class="card"><h3><a href="https://github.com/rahul21chavan/PySparkScriptGen" target="_blank" rel="noopener">PySpark Script Generator</a></h3><p>Python tool for generating PySpark scripts.</p><ul class="chips"><li>Python</li><li>PySpark</li></ul></div>
-      <div class="card"><h3><a href="https://github.com/rahul21chavan/databrick-job-invoker" target="_blank" rel="noopener">Databricks Job Invoker</a></h3><p>Python utility for invoking Databricks jobs.</p><ul class="chips"><li>Python</li><li>Databricks</li></ul></div>
-      <div class="card"><h3><a href="https://github.com/rahul21chavan/Generative_ai_apps" target="_blank" rel="noopener">Generative AI Apps</a></h3><p>Collection of Generative AI application notebooks.</p><ul class="chips"><li>Jupyter</li><li>GenAI</li></ul></div>
+      <div class="card"><h3><a href="https://github.com/rahul21chavan/databricks-job-invoker" target="_blank" rel="noopener">Databricks Job Invoker</a></h3><p>Python utility for invoking Databricks jobs.</p><ul class="chips"><li>Python</li><li>Databricks</li></ul></div>
+      <div class="card"><h3><a href="https://github.com/rahul21chavan/generative-ai-apps" target="_blank" rel="noopener">Generative AI Apps</a></h3><p>Collection of Generative AI application notebooks.</p><ul class="chips"><li>Jupyter</li><li>GenAI</li></ul></div>
       <div class="card"><h3><a href="https://github.com/rahul21chavan/Agentic-Framework-Docs" target="_blank" rel="noopener">Agentic Framework Docs</a></h3><p>Notes and documentation on agentic AI frameworks.</p><ul class="chips"><li>Agentic AI</li></ul></div>
     </div>
     <p style="margin-top:16px"><a href="https://github.com/rahul21chavan?tab=repositories" target="_blank" rel="noopener">See all repositories on GitHub →</a></p>
+  </section>
+<section class="view" id="case-studies">
+    <h2>Case Studies</h2>
+    <div class="card"><h3><a href="case-studies/sas-to-pyspark.html">Migrating SAS to PySpark: three small tools instead of one big translator</a></h3><div class="m">SAS · PySpark · Databricks · Gemini</div>
+      How I split a legacy migration into inventory, lineage and conversion, and why the converter uses rules first and an LLM second.</div>
+    <div class="card"><h3><a href="case-studies/databricks-azure-ai-foundry.html">Calling Azure AI Foundry agents from a Databricks Job</a></h3><div class="m">Databricks · Azure AI Foundry · Python</div>
+      A tested pattern for putting an LLM step inside a data pipeline: thin notebooks, a reusable client, retries and CI.</div>
   </section>
 <section class="view" id="skills">
     <h2>Technical Skills</h2>

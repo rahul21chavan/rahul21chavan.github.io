@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case study: Azure AI Foundry agents from Databricks Jobs – Rahul Chavan</title>
+<meta name="description" content="A tested template for calling Azure AI Foundry agents and threads from a Databricks Job, with configuration, retries and CI.">
+<link rel="canonical" href="https://rahul21chavan.github.io/case-studies/databricks-azure-ai-foundry.html">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="brand" href="../#home">Rahul Chavan</a><a href="../#case-studies">All case studies</a></header>
+<main>
+<h1>Calling Azure AI Foundry agents from a Databricks Job</h1>
+<p class="lede">Data teams often want an LLM step inside an existing Databricks workflow: classify records, summarise a batch, draft a report. This template shows a clean way to do that with Azure AI Foundry agents and threads.</p>
+<ul class="chips"><li>Databricks</li><li>Azure AI Foundry</li><li>Python</li><li>pytest</li><li>GitHub Actions</li></ul>
+
+<div class="card"><h3><a href="https://github.com/rahul21chavan/databricks-azure-ai-foundry">databricks-azure-ai-foundry</a></h3>
+Two notebooks (a job entry point and an Azure AI handler), a reusable client module, configuration from environment variables, and unit tests that run in CI.</div>
+
+<h2>Design</h2>
+<pre><code>Databricks Job
+  └─ notebook_1_llm_invoker      → LLMInvoker (src/llm_invoker.py)
+        └─ AzureAIFoundryClient  (src/azure_ai_client.py)
+              └─ Azure AI Foundry: agents · threads · messages</code></pre>
+<ul>
+<li><strong>Thin notebooks, real modules.</strong> The notebooks only wire things together. Logic lives in <code>src/</code>, so it can be imported, reviewed and unit-tested outside Databricks.</li>
+<li><strong>One configuration object.</strong> <code>config/config.py</code> reads endpoint, model, API version and timeouts from environment variables, with an <code>.env.example</code> as the template. No secrets in code.</li>
+<li><strong>Retries with backoff.</strong> A <code>retry_on_error</code> decorator retries transient API failures with exponential backoff and logs each attempt, so a flaky call does not fail the whole job.</li>
+<li><strong>Agent and thread lifecycle.</strong> The invoker creates or reuses an agent, opens a thread, posts messages and collects the reply, so a job can keep context across several prompts.</li>
+</ul>
+
+<h2>Keeping it working</h2>
+<p>The Azure SDK for agents changed quickly while it was in preview, and an unpinned install broke the imports. The repository now pins the SDK version that matches the code and runs its tests in GitHub Actions on every push, so a breaking upgrade shows up as a red badge instead of a failed production job.</p>
+
+<h2>Where this fits</h2>
+<p>The same pattern (thin notebook, tested client, config from the environment) is how I approach LLM steps in data pipelines generally: the LLM call is one well-defined, retryable stage, not logic scattered through notebook cells.</p>
+
+<footer><a href="../#case-studies">← Back to case studies</a> · <a href="https://github.com/rahul21chavan">GitHub</a></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case study: Tooling for SAS to PySpark migration – Rahul Chavan</title>
+<meta name="description" content="How I break a SAS to PySpark migration into three tools: block extraction, lineage mapping, and a rule-based plus LLM code converter.">
+<link rel="canonical" href="https://rahul21chavan.github.io/case-studies/sas-to-pyspark.html">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="brand" href="../#home">Rahul Chavan</a><a href="../#case-studies">All case studies</a></header>
+<main>
+<h1>Migrating SAS to PySpark: three small tools instead of one big translator</h1>
+<p class="lede">Legacy SAS estates are rarely one program. They are hundreds of scripts that read each other's outputs. These are the open-source tools I built to make that kind of migration to PySpark on Databricks more predictable.</p>
+<ul class="chips"><li>SAS</li><li>PySpark</li><li>Databricks</li><li>Gemini</li><li>Streamlit</li><li>pytest</li></ul>
+
+<h2>The problem</h2>
+<p>In my data engineering work I migrated SAS workflows to PySpark on Databricks. The hard part is rarely translating one <code>DATA</code> step. It is knowing what a script contains, which datasets depend on which, and which pieces can be converted mechanically versus which need a person. A single "translate everything with an LLM" button hides all of that.</p>
+<p>So I split the job into three steps, each with its own tool.</p>
+
+<h2>1. Inventory: split programs into blocks</h2>
+<div class="card"><h3><a href="https://github.com/rahul21chavan/sas-code-extractor">sas-code-extractor</a></h3>
+Regex-based scripts that cut a SAS program into <code>PROC SQL</code>, <code>DATA</code> steps, 30+ PROC types, <code>DATALINES</code>, macros, <code>CALL EXECUTE</code> and SQL pass-through blocks, and write them to JSON. Each macro goes into its own file.</div>
+<pre><code>python sas.py examples/sample.sas blocks.json</code></pre>
+<p>The JSON output is the inventory: how many steps of each kind exist, which ones are plain SQL that ports almost as-is, and which are macros that will need care.</p>
+
+<h2>2. Dependencies: map lineage before converting</h2>
+<div class="card"><h3><a href="https://github.com/rahul21chavan/sas-lineage-extractor">sas-lineage-extractor</a></h3>
+A Streamlit app that reads <code>DATA</code>, <code>SET</code>, <code>MERGE</code> and <code>INFILE</code> statements across many files and builds a source-to-target table and graph, with Excel and PDF export.</div>
+<figure><img src="img/lineage.png" alt="Lineage table and dependency graph for a three-step SAS ETL example" loading="lazy"><figcaption>Lineage for the repository's example: a CSV feeds <code>raw_orders</code>, which flows into <code>orders_clean</code> and is merged with <code>crm.customers</code>.</figcaption></figure>
+<p>The graph gives the migration order: convert sources before the steps that read them, and the downstream tables can be validated one by one.</p>
+
+<h2>3. Conversion: rules first, LLM second</h2>
+<div class="card"><h3><a href="https://github.com/rahul21chavan/sas-to-pyspark-agent">sas-to-pyspark-agent</a></h3>
+A small multi-agent pipeline: a parsing agent, a rule-based translation agent, a Gemini translation agent, and a feedback agent that flags anything that still needs review. The UI shows both outputs side by side.</div>
+<figure><img src="img/converter.png" alt="Rule-based PySpark output for an employees SAS program" loading="lazy"><figcaption>The rule-based agent's output for <code>examples/employees.sas</code>. It runs without an API key.</figcaption></figure>
+<p>The rule-based agent handles the common, predictable patterns deterministically:</p>
+<table><tr><th>SAS</th><th>PySpark</th></tr>
+<tr><td><code>DATA</code> + <code>INPUT</code> + <code>DATALINES</code></td><td><code>spark.createDataFrame(data, columns)</code></td></tr>
+<tr><td><code>SET lib.table</code></td><td><code>spark.read.table("lib.table")</code></td></tr>
+<tr><td><code>x = a * b</code></td><td><code>df.withColumn('x', F.expr('a * b'))</code></td></tr>
+<tr><td><code>PROC SORT ... BY col</code></td><td><code>df.orderBy('col')</code></td></tr>
+<tr><td><code>PROC PRINT</code></td><td><code>df.show()</code></td></tr></table>
+<p>Anything outside that set is emitted as a <code># TODO</code> line instead of a guess, and the feedback agent turns those into a "needs manual review" flag. The LLM output sits next to it as a second opinion rather than the only answer.</p>
+
+<h2>What I would point out</h2>
+<ul>
+<li><strong>Deterministic where possible.</strong> Rules are cheap, repeatable and testable. The LLM is used where rules stop.</li>
+<li><strong>Visible gaps.</strong> A <code># TODO</code> is better than plausible-looking wrong code.</li>
+<li><strong>Tested.</strong> All three repositories have unit tests and run them in GitHub Actions on every push.</li>
+</ul>
+
+<h2>Next steps</h2>
+<p>Macro expansion before translation, <code>PROC SQL</code> to Spark SQL pass-through, and comparing row counts between SAS and PySpark outputs as an automatic check.</p>
+
+<footer><a href="../#case-studies">← Back to case studies</a> · <a href="https://github.com/rahul21chavan">GitHub</a></footer>
+</main>
+</body>
+</html>
