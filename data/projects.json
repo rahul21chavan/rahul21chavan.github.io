@@ -1,0 +1,28 @@
+{
+  "work": [
+    {"org": "Tredence Inc.", "period": "2025 – present", "title": "Enterprise Text-to-SQL platform", "text": "Lets 50+ business users query high-volume mining data in plain English, at ~85% SQL accuracy on a benchmark set. Cut ad-hoc data requests by ~40%.", "tags": ["LLMs", "Text-to-SQL", "LangGraph"]},
+    {"org": "Tredence Inc.", "period": "2025 – present", "title": "RAG with LLM-as-Judge evaluation", "text": "RAG pipelines with an agentic evaluation workflow that auto-scores 500+ responses per release, cutting manual review by ~60%.", "tags": ["RAG", "Evaluation", "AWS"]},
+    {"org": "LTM (formerly LTIMindtree)", "period": "2023 – 2025", "title": "SAS to PySpark migration", "text": "Migrated 20+ legacy SAS workflows to PySpark on Databricks, reducing runtimes by ~50%.", "tags": ["PySpark", "Databricks", "SAS"]},
+    {"org": "LTM (formerly LTIMindtree)", "period": "2023 – 2025", "title": "Domain LLM fine-tuning", "text": "Fine-tuned LLMs on AWS SageMaker and GCP Vertex AI for domain-specific Generative AI use cases.", "tags": ["Fine-tuning", "SageMaker", "Vertex AI"]}
+  ],
+  "repos": [
+    {"name": "sas-to-pyspark-agent", "title": "SAS to PySpark Agent", "text": "Multi-agent converter: rule-based translation plus Gemini, with review flags for anything it can't translate.", "tags": ["PySpark", "Agents", "Gemini"], "cat": "data", "tested": true},
+    {"name": "sas-lineage-extractor", "title": "SAS Lineage Extractor", "text": "Maps dataset lineage across SAS programs, with a dependency graph and Excel/PDF export.", "tags": ["Python", "Streamlit", "Graphviz"], "cat": "data", "tested": true},
+    {"name": "sas-code-extractor", "title": "SAS Code Extractor", "text": "Splits SAS programs into PROC, DATA-step and macro blocks as JSON, the first step of a migration.", "tags": ["Python", "Regex", "CLI"], "cat": "data", "tested": true},
+    {"name": "databricks-azure-ai-foundry", "title": "Databricks + Azure AI Foundry", "text": "Tested template for calling Azure AI Foundry agents and threads from Databricks Jobs.", "tags": ["Databricks", "Azure", "LLM"], "cat": "genai", "tested": true},
+    {"name": "ai-data-visualization-agent", "title": "AI Data Visualization Agent", "text": "Ask questions about a CSV in plain English; an LLM writes the analysis code and a sandbox runs it.", "tags": ["LLM", "E2B", "Streamlit"], "cat": "genai"},
+    {"name": "SmartQuery-AI", "title": "SmartQuery AI", "text": "Text-to-SQL generator that reads your Excel columns so the model writes queries that match your table.", "tags": ["Text-to-SQL", "LangChain", "Streamlit"], "cat": "genai"},
+    {"name": "MediBot-AI-Health-Assistant", "title": "MediBot AI Health Assistant", "text": "Hospital-services chatbot: answers from a curated FAQ dataset, with Gemini as fallback.", "tags": ["Gemini", "Chatbot", "Streamlit"], "cat": "genai"},
+    {"name": "deepseek-pdf-assistant", "title": "DeepSeek PDF Assistant", "text": "Ask questions about a PDF: chunking, a vector store and a local Ollama model.", "tags": ["RAG", "LLM", "PDF"], "cat": "genai"},
+    {"name": "claude-mcp-cli-project", "title": "MCP Chat CLI", "text": "Command-line chat client and server built on the Model Context Protocol.", "tags": ["MCP", "Python", "CLI"], "cat": "genai"},
+    {"name": "PySparkScriptGen", "title": "PySpark Script Generator", "text": "Gemini-assisted conversion of SAS scripts into PySpark code.", "tags": ["PySpark", "Gemini"], "cat": "data"},
+    {"name": "databricks-job-invoker", "title": "Databricks Job Invoker", "text": "Python utility for triggering and monitoring Databricks jobs.", "tags": ["Databricks", "Python"], "cat": "data"},
+    {"name": "data-engineering-projects", "title": "Data Engineering Projects", "text": "PySpark ETL pipeline and LLM document-analysis notebooks.", "tags": ["PySpark", "ETL"], "cat": "data"},
+    {"name": "generative-ai-apps", "title": "Generative AI Apps", "text": "Collection of Generative AI application notebooks.", "tags": ["Jupyter", "GenAI"], "cat": "genai"},
+    {"name": "python-pyspark-learning", "title": "Python & PySpark Learning", "text": "Practice notebooks and beginner projects: Python basics, mini projects and Spark exercises.", "tags": ["Python", "PySpark"], "cat": "learning"}
+  ],
+  "cases": [
+    {"href": "case-studies/sas-to-pyspark.html", "title": "Migrating SAS to PySpark: three small tools instead of one big translator", "meta": "SAS · PySpark · Databricks · Gemini", "text": "How I split a legacy migration into inventory, lineage and conversion, and why the converter uses rules first and an LLM second."},
+    {"href": "case-studies/databricks-azure-ai-foundry.html", "title": "Calling Azure AI Foundry agents from a Databricks Job", "meta": "Databricks · Azure AI Foundry · Python", "text": "A tested pattern for putting an LLM step inside a data pipeline: thin notebooks, a reusable client, retries and CI."}
+  ]
+}

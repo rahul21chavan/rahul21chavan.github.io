@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rahul Chavan – AI Engineer | Generative AI, LLMs, RAG</title>
 <meta name="description" content="Rahul Chavan, AI Engineer and Data Scientist in Pune. 3+ years building Generative AI, RAG, Text-to-SQL and agentic AI systems on Databricks, AWS and Azure.">
 <meta name="author" content="Rahul Chavan">
-<meta name="theme-color" content="#1a5fb4">
+<meta name="theme-color" content="#0b1020">
 <link rel="canonical" href="https://rahul21chavan.github.io/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a5fb4'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3ERC%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236d5cff'/%3E%3Cstop offset='1' stop-color='%2300c2b8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-size='26' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3ERC%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Rahul Chavan – AI Engineer">
 <meta property="og:description" content="Generative AI, LLMs, RAG, Text-to-SQL and agentic AI. Databricks, AWS, Azure.">
@@ -25,376 +25,225 @@
  "knowsAbout":["Generative AI","Large Language Models","Retrieval-Augmented Generation","Text-to-SQL","LangChain","LangGraph","PySpark","Databricks","AWS"],
  "alumniOf":{"@type":"CollegeOrUniversity","name":"SKN Sinhgad College of Engineering"}}
 </script>
-<style>
-  :root { --bg:#f3f5fa; --fg:#0e1628; --muted:#556079; --accent:#2f5bff; --accent-fg:#fff; --mint:#0fb39a; --card:#fff; --line:#dde2ee; --chip:#e8edfc; --chip-fg:#1f3a9e; --glow:rgba(47,91,255,.18); color-scheme:light; }
-  [data-theme="dark"] { --bg:#0a101c; --fg:#e8edf7; --muted:#9aa6bf; --accent:#7aa2ff; --accent-fg:#0a101c; --mint:#3ddbc0; --card:#111a2c; --line:#222e47; --chip:#192544; --chip-fg:#bcd0ff; --glow:rgba(122,162,255,.2); color-scheme:dark; }
-  * { box-sizing:border-box; }
-  html { -webkit-text-size-adjust:100%; }
-  body { margin:0; font-family:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--fg); line-height:1.65; min-height:100vh; display:flex; flex-direction:column; transition:background .3s,color .3s; }
-  body::before { content:""; position:fixed; inset:0; z-index:-1; background:radial-gradient(60rem 30rem at 50% -10%,var(--glow),transparent 70%); pointer-events:none; }
-  a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
-  :focus-visible { outline:3px solid var(--accent); outline-offset:2px; border-radius:6px; }
-  .skip { position:absolute; left:-999px; } .skip:focus { left:10px; top:10px; background:var(--card); padding:8px 12px; z-index:50; }
-
-  /* top bar + three-line menu */
-  header.top { position:sticky; top:0; z-index:30; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 16px; background:color-mix(in srgb,var(--bg) 82%,transparent); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
-  header.top .brand { color:var(--fg); font-weight:800; font-size:1.05rem; letter-spacing:-.01em; display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; } header.top .brand:hover { text-decoration:none; }
-  header.top .tag { color:var(--muted); font-size:.85rem; font-weight:500; }
-  .tools { display:flex; gap:8px; align-items:center; }
-  #theme,#burger { width:42px; height:42px; border-radius:12px; border:1px solid var(--line); background:var(--card); color:var(--fg); font-size:17px; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; }
-  #burger { flex-direction:column; gap:5px; }
-  #burger span { display:block; width:20px; height:2.5px; border-radius:2px; background:var(--fg); transition:transform .3s,opacity .2s; }
-  #burger[aria-expanded="true"] span:nth-child(1) { transform:translateY(7.5px) rotate(45deg); }
-  #burger[aria-expanded="true"] span:nth-child(2) { opacity:0; }
-  #burger[aria-expanded="true"] span:nth-child(3) { transform:translateY(-7.5px) rotate(-45deg); }
-  nav#menu { position:fixed; z-index:40; top:62px; right:12px; width:min(300px,calc(100vw - 24px)); display:flex; flex-direction:column; gap:4px; padding:10px; border:1px solid var(--line); border-radius:16px; background:var(--card); box-shadow:0 18px 40px rgba(0,0,0,.28); visibility:hidden; opacity:0; transform:translateY(-8px); transition:opacity .2s,transform .2s,visibility 0s .2s; }
-  nav#menu.open { visibility:visible; opacity:1; transform:none; transition:opacity .2s,transform .2s; }
-  nav#menu a { display:block; padding:12px 16px; border-radius:10px; color:var(--fg); font-size:1.02rem; font-weight:600; }
-  nav#menu a:hover { background:var(--chip); text-decoration:none; }
-  nav#menu a[aria-current="page"] { background:var(--accent); color:var(--accent-fg); }
-  nav#menu.open a { animation:itemIn .38s cubic-bezier(.2,.8,.2,1) both; animation-delay:calc(var(--i) * 70ms + 80ms); }
-  @keyframes itemIn { from { opacity:0; transform:translateX(26px); } }
-  #scrim { position:fixed; inset:0; z-index:35; background:rgba(5,10,20,.45); }
-  @media (max-width:520px) { header.top .tag { display:none; } nav#menu { left:12px; width:auto; } .view { padding-top:18px; } }
-  @media (hover:none) { .btn:hover { transform:none; } .card:hover { border-color:var(--line); } }
-
-  main { width:100%; max-width:980px; margin:auto; padding:0 18px 56px; flex:1; }
-  .view { padding-top:30px; }
-  .view.enter { animation:enter .35s ease both; }
-  @keyframes enter { from { opacity:0; transform:translateY(10px); } }
-
-  /* landing (centered) */
-  .hero { text-align:center; padding:36px 0 8px; display:flex; flex-direction:column; align-items:center; }
-  .photo { width:176px; height:176px; border-radius:50%; padding:5px; background:conic-gradient(from 0deg,var(--accent),var(--mint),var(--accent)); animation:spin 9s linear infinite; }
-  .photo > div { width:100%; height:100%; border-radius:50%; overflow:hidden; background:var(--bg); border:4px solid var(--bg); animation:spin 9s linear infinite reverse; }
-  .photo img { width:100%; height:100%; object-fit:cover; object-position:50% 35%; display:block; }
-  @keyframes spin { to { transform:rotate(360deg); } }
-  h1 { margin:20px 0 4px; font-size:clamp(2.4rem,7vw,4rem); line-height:1.05; font-weight:800; letter-spacing:-.025em; }
-  .role { margin:0; color:var(--muted); font-size:1.1rem; }
-  .rotator { margin:6px 0 14px; min-height:2.1em; font-size:clamp(1.15rem,3.4vw,1.5rem); font-weight:700; color:var(--accent); transition:opacity .35s; }
-  .rotator.out { opacity:0; }
-  .badge { display:inline-flex; align-items:center; gap:8px; background:#e6f6ec; color:#14663a; border:1px solid #b7e2c7; padding:4px 13px; border-radius:16px; font-size:13.5px; font-weight:600; margin:0 0 12px; }
-  .badge i { width:8px; height:8px; border-radius:50%; background:#22a355; animation:pulse 2s infinite; }
-  @keyframes pulse { 50% { opacity:.3; transform:scale(.8); } }
-  [data-theme="dark"] .badge { background:#12301f; color:#7fe0a5; border-color:#1f5a38; }
-  .loc { color:var(--muted); margin:0 0 18px; }
-  .btns { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
-  .btn { display:inline-flex; align-items:center; gap:6px; padding:10px 18px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--fg); font-size:14.5px; font-weight:600; transition:transform .15s,border-color .15s; }
-  .btn:hover { text-decoration:none; border-color:var(--accent); transform:translateY(-2px); }
-  .btn.primary { background:var(--accent); color:var(--accent-fg); border-color:var(--accent); }
-  .metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(138px,1fr)); gap:12px; margin:30px 0 0; text-align:center; }
-  .metric { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 10px; }
-  .metric b { display:block; font-size:1.8rem; line-height:1.15; color:var(--accent); font-variant-numeric:tabular-nums; }
-  .metric span { font-size:.84rem; color:var(--muted); display:block; line-height:1.35; }
-
-  /* RAG pipeline strip */
-  .pipe { margin:34px auto 0; max-width:640px; text-align:center; }
-  .pipe svg { width:100%; height:auto; display:block; }
-  .pipe .rail { stroke:var(--line); stroke-width:2; stroke-dasharray:5 6; }
-  .pipe .st { fill:var(--card); stroke:var(--line); stroke-width:2; transition:fill .25s,stroke .25s; }
-  .pipe .st.on { fill:var(--accent); stroke:var(--accent); }
-  .pipe text { fill:var(--muted); font-size:13px; font-family:inherit; text-anchor:middle; }
-  .pipe .pk { fill:var(--mint); }
-  .pipe p { margin:4px 0 0; color:var(--muted); font-size:.92rem; }
-
-  /* shared content */
-  h2 { font-size:1.7rem; line-height:1.2; letter-spacing:-.01em; margin:0 0 18px; }
-  h2.sub { font-size:1.25rem; margin-top:32px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 22px; margin-bottom:14px; transition:border-color .2s,transform .2s; }
-  .card:hover { border-color:var(--accent); }
-  .card h3 { margin:0; font-size:1.08rem; }
-  .card .m { color:var(--muted); font-size:.9rem; margin-bottom:6px; }
-  .card ul { margin:8px 0 0; padding-left:20px; } .card li { margin-bottom:5px; }
-  .timeline { border-left:3px solid var(--line); margin-left:6px; padding-left:20px; }
-  .timeline .card { position:relative; }
-  .timeline .card::before { content:""; position:absolute; left:-31px; top:24px; width:13px; height:13px; border-radius:50%; background:var(--accent); border:3px solid var(--bg); }
-  ul.chips { display:flex; gap:8px; flex-wrap:wrap; padding:0; margin:8px 0 0; list-style:none; }
-  .chips li { background:var(--chip); color:var(--chip-fg); padding:3px 12px; border-radius:999px; font-size:13.5px; margin:0; }
-  .skillgrid,.repos { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:14px; }
-  .skillgrid .card,.repos .card { margin:0; } .skillgrid h3 { font-size:1rem; }
-  .repos p { margin:6px 0 0; color:var(--muted); font-size:.93rem; }
-  .certs { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; }
-  .cert { display:flex; gap:12px; align-items:center; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
-  .cert i { font-style:normal; font-size:1.6rem; } .cert b { display:block; } .cert span { color:var(--muted); font-size:.86rem; }
-  .center { text-align:center; }
-  .center .card { text-align:center; }
-  .contact { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; }
-  .contact .card { margin:0; word-break:break-word; } .contact .card b { display:block; color:var(--muted); font-size:.9rem; font-weight:600; }
-  footer { text-align:center; color:var(--muted); font-size:13px; padding:22px; border-top:1px solid var(--line); }
-  @media (max-width:520px) { .btn { flex:1 1 44%; justify-content:center; padding:10px 8px; } .btn.primary { flex-basis:100%; } .card { padding:16px; } .timeline { padding-left:16px; } .timeline .card::before { left:-27px; } }
-  /* about: photo with living background */
-  .about-top { display:flex; align-items:center; gap:48px; margin-bottom:6px; }
-  .about-intro { flex:1; min-width:0; } .about-intro h2 { margin-bottom:12px; }
-  .orbit { position:relative; flex:none; width:300px; height:300px; display:flex; align-items:center; justify-content:center; }
-  .orbit .blob { position:absolute; border-radius:50%; filter:blur(34px); opacity:.55; }
-  .orbit .b1 { width:170px; height:170px; background:var(--accent); top:10px; left:6px; animation:drift 9s ease-in-out infinite alternate; }
-  .orbit .b2 { width:150px; height:150px; background:var(--mint); bottom:6px; right:8px; animation:drift 11s ease-in-out infinite alternate-reverse; }
-  @keyframes drift { to { transform:translate(38px,-26px) scale(1.15); } }
-  .orbit .ring { position:absolute; inset:0; border-radius:50%; border:1.5px dashed var(--line); animation:spin 36s linear infinite; }
-  .orbit .r2 { inset:54px; border-style:dotted; animation-direction:reverse; animation-duration:28s; }
-  .orbit .ot { position:absolute; top:50%; left:50%; width:0; height:0; transform:rotate(var(--a)) translateX(130px) rotate(calc(var(--a) * -1)); }
-  .orbit .ot span { position:absolute; transform:translate(-50%,-50%); background:var(--card); color:var(--chip-fg); border:1px solid var(--line); border-radius:999px; padding:3px 11px; font-size:12.5px; font-weight:700; white-space:nowrap; animation:spin 36s linear infinite reverse; box-shadow:0 4px 14px rgba(0,0,0,.14); }
-  .orbit .r2 b { position:absolute; top:50%; left:50%; width:10px; height:10px; margin:-5px; border-radius:50%; background:var(--mint); transform:rotate(var(--a)) translateX(94px); }
-  .orbit .me { position:relative; width:150px; height:150px; border-radius:50%; overflow:hidden; border:4px solid var(--card); box-shadow:0 0 0 3px var(--accent),0 10px 30px rgba(0,0,0,.25); }
-  .orbit .me img { width:100%; height:100%; object-fit:cover; object-position:50% 35%; display:block; }
-  @media (max-width:760px) { .about-top { flex-direction:column; gap:6px; text-align:center; } .orbit { margin:6px 0 30px; width:270px; } .orbit .ot { transform:rotate(var(--a)) translateX(108px) rotate(calc(var(--a) * -1)); } .orbit .me { width:130px; height:130px; } .orbit .r2 { inset:60px; } .orbit .r2 b { transform:rotate(var(--a)) translateX(75px); } #about { overflow-x:clip; } }
-  @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important; } }
-  @media print { header.top, nav#menu, #scrim,.skip,.btns,.pipe { display:none !important; } .view { display:block !important; } body { background:#fff; color:#000; } body::before { display:none; } .card,.metric,.cert { break-inside:avoid; } }
-</style>
+<script>/* set theme before paint to avoid a flash */
+try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}catch(e){}
+</script>
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/main.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
-  <a class="brand" href="#home">Rahul Chavan<span class="tag">AI Engineer · Pune</span></a>
-  <div class="tools">
-    <button id="theme" type="button" aria-label="Switch light or dark theme"><span aria-hidden="true">◐</span></button>
-    <button id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+<div class="progress" aria-hidden="true"><span id="progress"></span></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#home" aria-label="Rahul Chavan, home"><span class="logo">RC</span><span class="brand-text">Rahul Chavan</span></a>
+  <nav aria-label="Main">
+    <ul class="links" id="links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#case-studies">Case studies</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="nav-tools">
+    <button class="icon-btn" id="theme" type="button" aria-label="Toggle dark mode">
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+    </button>
+    <button class="icon-btn burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="links"><span></span><span></span><span></span></button>
   </div>
 </header>
-<nav aria-label="Main" id="menu">
-  <a href="#home" style="--i:0">Home</a>
-  <a href="#about" style="--i:1">About</a>
-  <a href="#experience" style="--i:2">Experience</a>
-  <a href="#projects" style="--i:3">Projects</a>
-  <a href="#case-studies" style="--i:4">Case Studies</a>
-  <a href="#skills" style="--i:5">Skills</a>
-  <a href="#certs" style="--i:6">Certifications</a>
-  <a href="#education" style="--i:7">Education</a>
-  <a href="#contact" style="--i:8">Contact</a>
-</nav>
-<div id="scrim" hidden></div>
 
 <main id="main">
-<section class="view" id="home">
-  <div class="hero">
-    <div class="photo"><div><img src="photo.jpg?v=2" alt="Portrait of Rahul Chavan" width="176" height="176"></div></div>
-    <h1>Rahul Chavan</h1>
-    <p class="role">AI Engineer · Data Scientist at Tredence Inc.</p>
-    <p class="rotator" id="rotator" aria-live="off">Generative AI and LLM systems</p>
-    <span class="badge"><i></i>Open to new opportunities</span>
-    <p class="loc">📍 Pune, Maharashtra, India</p>
-    <div class="btns">
-      <a class="btn primary" href="Rahul_Chavan_AI_Engineer_CV.pdf" download>⬇ Download CV</a>
-      <a class="btn" href="mailto:rcchavan663@gmail.com">✉ Email me</a>
-      <a class="btn" href="tel:+918554938009">📞 Call</a>
-      <a class="btn" href="https://linkedin.com/in/rahulchavan01" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="https://github.com/rahul21chavan" target="_blank" rel="noopener">GitHub</a>
-    </div>
-  </div>
-  <div class="metrics" aria-label="Key highlights">
-    <div class="metric"><b data-n="3" data-s="+">3+</b><span>years of experience</span></div>
-    <div class="metric"><b data-n="50" data-s="+">50+</b><span>business users on Text-to-SQL platform</span></div>
-    <div class="metric"><b data-p="~" data-n="85" data-s="%">~85%</b><span>SQL accuracy on benchmark set</span></div>
-    <div class="metric"><b data-p="~" data-n="60" data-s="%">~60%</b><span>less manual review via LLM-as-Judge</span></div>
-    <div class="metric"><b data-n="10" data-s="M+">10M+</b><span>records processed daily (PySpark)</span></div>
-    <div class="metric"><b data-n="4" data-s="">4</b><span>cloud &amp; data certifications earned</span></div>
-  </div>
-  <div class="pipe" aria-hidden="true">
-    <svg viewBox="0 0 600 84" role="img">
-      <line class="rail" x1="60" y1="30" x2="540" y2="30"/>
-      <circle class="st" cx="60" cy="30" r="12"/><circle class="st" cx="220" cy="30" r="12"/><circle class="st" cx="380" cy="30" r="12"/><circle class="st" cx="540" cy="30" r="12"/>
-      <text x="60" y="68">Ingest</text><text x="220" y="68">Embed</text><text x="380" y="68">Retrieve</text><text x="540" y="68">Generate</text>
-      <circle class="pk" r="5" cx="60" cy="30"/><circle class="pk" r="5" cx="60" cy="30"/><circle class="pk" r="5" cx="60" cy="30"/>
-    </svg>
-    <p>How I build retrieval-augmented generation systems, from raw data to a grounded answer.</p>
-  </div>
-</section>
-
-<section class="view" id="about">
-    <div class="about-top">
-      <div class="orbit" aria-hidden="true">
-        <i class="blob b1"></i><i class="blob b2"></i>
-        <div class="ring r2"><b style="--a:0deg"></b><b style="--a:120deg"></b><b style="--a:240deg"></b></div>
-        <div class="ring r1"><span class="ot" style="--a:0deg"><span>Python</span></span><span class="ot" style="--a:60deg"><span>SQL</span></span><span class="ot" style="--a:120deg"><span>PySpark</span></span><span class="ot" style="--a:180deg"><span>RAG</span></span><span class="ot" style="--a:240deg"><span>LLMs</span></span><span class="ot" style="--a:300deg"><span>AWS</span></span></div>
-        <div class="me"><img src="photo.jpg?v=2" alt="" width="150" height="150"></div>
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <canvas id="net" aria-hidden="true"></canvas>
+    <div class="hero-inner container">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span>Open to new opportunities</p>
+        <h1>Hi, I'm <span class="grad">Rahul Chavan</span></h1>
+        <p class="lead">AI Engineer &amp; Data Scientist at Tredence Inc., building
+          <span class="typed" id="typed" aria-live="off">Generative AI and LLM systems</span><span class="caret" aria-hidden="true"></span></p>
+        <p class="sub">3+ years taking GenAI and data solutions from prototype to production on Databricks, AWS and Azure. 📍 Pune, India</p>
+        <div class="cta">
+          <a class="btn primary" href="Rahul_Chavan_AI_Engineer_CV.pdf" download>Download CV</a>
+          <a class="btn ghost" href="#projects">See my work</a>
+          <div class="socials">
+            <a href="https://github.com/rahul21chavan" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 4.8 18.3 5.1 18.3 5.1c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+            <a href="https://linkedin.com/in/rahulchavan01" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg></a>
+            <a href="mailto:rcchavan663@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4 7.3V17h16V7.3z"/></svg></a>
+          </div>
+        </div>
       </div>
-      <div class="about-intro">
-        <h2>About</h2>
-    <p>I am an AI Engineer and Data Scientist with 3+ years of experience taking Generative AI and data solutions from prototype to production on Databricks, AWS and Azure. I currently work at Tredence Inc. in Pune, building AI systems that business teams use every day.</p>
+      <div class="hero-photo reveal">
+        <div class="ring"></div>
+        <img src="photo.jpg?v=2" alt="Portrait of Rahul Chavan" width="280" height="280">
+        <span class="float f1">LLMs</span><span class="float f2">RAG</span><span class="float f3">PySpark</span>
       </div>
     </div>
-    <p>My strongest work so far is an <b>enterprise Text-to-SQL platform</b>. It lets 50+ business users ask questions about high-volume mining data in plain English, reaches about 85% SQL accuracy on a benchmark set, and cut ad-hoc data requests by about 40%. Alongside it, I built RAG pipelines with an agentic LLM-as-Judge workflow that scores 500+ responses per release and reduced manual review effort by about 60%.</p>
-    <p>I came to AI through data engineering, so I care about the whole path, not only the model. At LTM (formerly LTIMindtree) I migrated 20+ legacy SAS workflows to PySpark on Databricks, cutting runtimes by about 50%, and fine-tuned LLMs on AWS SageMaker and GCP Vertex AI. Today I still build PySpark pipelines that process 10M+ records a day, because reliable data decides whether a GenAI application works in production.</p>
-
-    <div class="skillgrid" style="margin-top:22px">
-      <div class="card"><h3>What I build</h3><ul>
-        <li>Text-to-SQL and natural-language data access</li>
-        <li>RAG pipelines: chunking, embeddings, semantic search</li>
-        <li>Agentic workflows with LangChain and LangGraph</li>
-        <li>LLM fine-tuning and evaluation (LLM-as-Judge)</li>
-      </ul></div>
-      <div class="card"><h3>How I work</h3><ul>
-        <li>Measure first: benchmark sets and automated evaluation on every release</li>
-        <li>Build for production: AWS deployment and PySpark ETL pipelines</li>
-        <li>Keep the data reliable before tuning the model</li>
-        <li>Explain results in plain language for business users</li>
-      </ul></div>
-      <div class="card"><h3>Tools I use daily</h3>
-        <ul class="chips"><li>Python</li><li>SQL</li><li>PySpark</li><li>Databricks</li><li>LangChain</li><li>LangGraph</li><li>AWS</li><li>Azure</li><li>Streamlit</li></ul></div>
-      <div class="card"><h3>Looking for</h3>
-        <p style="margin:6px 0 0">Data Scientist and AI Engineer roles in Generative AI, LLMs, RAG and agentic systems. Open to on-site or hybrid work in Pune.</p></div>
+    <div class="container">
+      <ul class="metrics" aria-label="Key highlights">
+        <li class="reveal"><b data-n="3" data-s="+">3+</b><span>years of experience</span></li>
+        <li class="reveal"><b data-n="50" data-s="+">50+</b><span>business users on Text-to-SQL platform</span></li>
+        <li class="reveal"><b data-p="~" data-n="85" data-s="%">~85%</b><span>SQL accuracy on benchmark set</span></li>
+        <li class="reveal"><b data-p="~" data-n="60" data-s="%">~60%</b><span>less manual review via LLM-as-Judge</span></li>
+        <li class="reveal"><b data-n="10" data-s="M+">10M+</b><span>records processed daily (PySpark)</span></li>
+        <li class="reveal"><b data-n="4" data-s="">4</b><span>cloud &amp; data certifications</span></li>
+      </ul>
     </div>
-
-    <p style="margin-top:20px"><b>Personal projects:</b> on GitHub I also keep a PDF question-answering assistant, an AI health chatbot and a PySpark script generator. See them under Projects.</p>
-    <ul class="chips">
-      <li>Generative AI</li><li>LLMs</li><li>RAG</li><li>Text-to-SQL</li><li>Agentic AI</li><li>LLM Evaluation</li><li>LLM Fine-tuning</li><li>Data Engineering</li>
-    </ul>
-    <p style="margin-top:18px"><a class="btn primary" href="#contact">Get in touch</a> <a class="btn" href="#experience">See my experience</a></p>
+    <a class="scroll-cue" href="#about" aria-label="Scroll to About"><span></span></a>
   </section>
-<section class="view" id="experience">
-    <h2>Experience</h2>
-    <div class="timeline">
-      <div class="card">
-        <h3>Data Scientist · Tredence Inc.</h3>
-        <div class="m">Sep 2025 – Present · Pune, India</div>
-        <ul>
-          <li>Built an <b>enterprise Text-to-SQL platform</b> adopted by <b>50+ business users</b> to query high-volume mining data in plain English; reached <b>~85% SQL accuracy</b> on a benchmark set and cut ad-hoc data requests by <b>~40%</b>.</li>
-          <li>Designed and delivered RAG pipelines and agentic evaluation workflows, using LLM-as-Judge to auto-score <b>500+ responses per release</b> and cut manual review effort by <b>~60%</b>.</li>
-          <li>Built end-to-end, production-ready AI pipelines covering data processing, model inference and automated evaluation; deployed on AWS (EC2, S3, IAM).</li>
-          <li>Developed scalable PySpark ETL pipelines on Databricks processing <b>10M+ records daily</b> to supply clean, reliable data to GenAI and analytics applications.</li>
-          <li>Built forecasting models in Python and PySpark, improving forecast accuracy by <b>~15%</b> over the previous baseline.</li>
-        </ul>
-        <ul class="chips"><li>LangChain</li><li>LangGraph</li><li>Databricks</li><li>PySpark</li><li>AWS</li><li>RAG</li></ul>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="container">
+      <header class="sec-head reveal"><p class="kicker">01 · About</p><h2>From data pipelines to production GenAI</h2></header>
+      <div class="about-grid">
+        <div class="reveal">
+          <p>I am an AI Engineer and Data Scientist with 3+ years of experience taking Generative AI and data solutions from prototype to production on Databricks, AWS and Azure. I currently work at Tredence Inc. in Pune, building AI systems that business teams use every day.</p>
+          <p>My strongest work so far is an <b>enterprise Text-to-SQL platform</b>. It lets 50+ business users ask questions about high-volume mining data in plain English, reaches about 85% SQL accuracy on a benchmark set, and cut ad-hoc data requests by about 40%. Alongside it, I built RAG pipelines with an agentic LLM-as-Judge workflow that scores 500+ responses per release and reduced manual review effort by about 60%.</p>
+          <p>I came to AI through data engineering, so I care about the whole path, not only the model. At LTM (formerly LTIMindtree) I migrated 20+ legacy SAS workflows to PySpark on Databricks, cutting runtimes by about 50%, and fine-tuned LLMs on AWS SageMaker and GCP Vertex AI. Today I still build PySpark pipelines that process 10M+ records a day, because reliable data decides whether a GenAI application works in production.</p>
+        </div>
+        <div class="pipeline reveal" aria-label="How I build RAG systems">
+          <p class="pl-title">How I build RAG systems</p>
+          <ol>
+            <li><b>Ingest</b><span>Clean, chunk and version the source data</span></li>
+            <li><b>Embed</b><span>Embeddings and a vector index</span></li>
+            <li><b>Retrieve</b><span>Semantic search with re-ranking</span></li>
+            <li><b>Generate</b><span>Grounded answer from the LLM</span></li>
+            <li><b>Evaluate</b><span>LLM-as-Judge on every release</span></li>
+          </ol>
+        </div>
       </div>
-      <div class="card">
-        <h3>Data Engineer · LTM (formerly LTIMindtree)</h3>
-        <div class="m">Sep 2023 – Sep 2025 · Pune, India</div>
-        <ul>
-          <li>Fine-tuned LLMs on AWS SageMaker and GCP Vertex AI for domain-specific Generative AI use cases.</li>
-          <li>Built Text-to-Query features in Streamlit, enabling non-technical users to query data in natural language.</li>
-          <li>Migrated <b>20+ legacy SAS workflows</b> to PySpark on Databricks, cutting job runtimes by <b>~50%</b> and improving reliability.</li>
-          <li>Built scalable ETL pipelines in Python, SQL and Databricks to deliver clean, analysis-ready data for reporting and analytics.</li>
-        </ul>
-        <ul class="chips"><li>SageMaker</li><li>Vertex AI</li><li>Streamlit</li><li>PySpark</li><li>SQL</li></ul>
+      <div class="cards4">
+        <article class="card reveal"><h3>What I build</h3><ul><li>Text-to-SQL and natural-language data access</li><li>RAG pipelines: chunking, embeddings, semantic search</li><li>Agentic workflows with LangChain and LangGraph</li><li>LLM fine-tuning and evaluation (LLM-as-Judge)</li></ul></article>
+        <article class="card reveal"><h3>How I work</h3><ul><li>Measure first: benchmark sets and automated evaluation on every release</li><li>Build for production: AWS deployment and PySpark ETL pipelines</li><li>Keep the data reliable before tuning the model</li><li>Explain results in plain language for business users</li></ul></article>
+        <article class="card reveal"><h3>Looking for</h3><p>Data Scientist and AI Engineer roles in Generative AI, LLMs, RAG and agentic systems. Open to on-site or hybrid work in Pune.</p></article>
       </div>
     </div>
   </section>
-<section class="view" id="projects">
-    <h2>Selected Projects</h2>
-    <div class="card"><h3>Tredence Inc.</h3><div class="m">2025 – present</div>
-      Enterprise Text-to-SQL platform for 50+ business users to query high-volume mining data in plain English, at ~85% SQL accuracy on a benchmark set.</div>
-    <div class="card"><h3>Tredence Inc.</h3><div class="m">2025 – present</div>
-      RAG pipelines with an agentic LLM-as-Judge evaluation workflow that auto-scores 500+ responses per release, cutting manual review by ~60%.</div>
-    <div class="card"><h3>LTM (formerly LTIMindtree)</h3><div class="m">2023 – 2025</div>
-      Migrated 20+ legacy SAS workflows to PySpark on Databricks, reducing runtimes by ~50%.</div>
-    <div class="card"><h3>LTM (formerly LTIMindtree)</h3><div class="m">2023 – 2025</div>
-      Fine-tuned LLMs on AWS SageMaker and GCP Vertex AI for domain-specific Generative AI use cases.</div>
 
-    <h2 class="sub">Open-Source &amp; Personal Work (GitHub)</h2>
-    <div class="repos">
-      <div class="card"><h3><a href="https://github.com/rahul21chavan/sas-to-pyspark-agent" target="_blank" rel="noopener">SAS to PySpark Agent</a></h3><p>Multi-agent converter: rule-based translation plus Gemini, with review flags. Tested in CI.</p><ul class="chips"><li>PySpark</li><li>Agents</li><li>Gemini</li></ul></div>
-      <div class="card"><h3><a href="https://github.com/rahul21chavan/sas-lineage-extractor" target="_blank" rel="noopener">SAS Lineage Extractor</a></h3><p>Maps dataset lineage across SAS programs, with a dependency graph and Excel/PDF export.</p><ul class="chips"><li>Python</li><li>Streamlit</li><li>Graphviz</li></ul></div>
-      <div class="card"><h3><a href="https://github.com/rahul21chavan/databricks-azure-ai-foundry" target="_blank" rel="noopener">Databricks + Azure AI Foundry</a></h3><p>Tested template for calling Azure AI Foundry agents from Databricks Jobs.</p><ul class="chips"><li>Databricks</li><li>Azure</li><li>LLM</li></ul></div>
-      <div class="card"><h3><a href="https://github.com/rahul21chavan/MediBot-AI-Health-Assistant" target="_blank" rel="noopener">MediBot AI Health Assistant</a></h3><p>AI health assistant chatbot built in Python.</p><ul class="chips"><li>Python</li><li>GenAI</li></ul></div>
-      <div class="card"><h3><a href="https://github.com/rahul21chavan/deepseek-pdf-assistant" target="_blank" rel="noopener">DeepSeek PDF Assistant</a></h3><p>Question-answering assistant over PDF documents using an LLM.</p><ul class="chips"><li>Python</li><li>LLM</li><li>RAG</li></ul></div>
-      <div class="card"><h3><a href="https://github.com/rahul21chavan/PySparkScriptGen" target="_blank" rel="noopener">PySpark Script Generator</a></h3><p>Python tool for generating PySpark scripts.</p><ul class="chips"><li>Python</li><li>PySpark</li></ul></div>
-      <div class="card"><h3><a href="https://github.com/rahul21chavan/databricks-job-invoker" target="_blank" rel="noopener">Databricks Job Invoker</a></h3><p>Python utility for invoking Databricks jobs.</p><ul class="chips"><li>Python</li><li>Databricks</li></ul></div>
-      <div class="card"><h3><a href="https://github.com/rahul21chavan/generative-ai-apps" target="_blank" rel="noopener">Generative AI Apps</a></h3><p>Collection of Generative AI application notebooks.</p><ul class="chips"><li>Jupyter</li><li>GenAI</li></ul></div>
-      <div class="card"><h3><a href="https://github.com/rahul21chavan/Agentic-Framework-Docs" target="_blank" rel="noopener">Agentic Framework Docs</a></h3><p>Notes and documentation on agentic AI frameworks.</p><ul class="chips"><li>Agentic AI</li></ul></div>
+  <!-- EXPERIENCE -->
+  <section class="section alt" id="experience">
+    <div class="container">
+      <header class="sec-head reveal"><p class="kicker">02 · Experience</p><h2>Where I've worked</h2></header>
+      <ol class="timeline">
+        <li class="reveal">
+          <div class="tl-dot"></div>
+          <article class="card">
+            <div class="tl-head"><h3>Data Scientist · Tredence Inc.</h3><span class="when">Sep 2025 – Present · Pune</span></div>
+            <ul>
+              <li>Built an <b>enterprise Text-to-SQL platform</b> adopted by <b>50+ business users</b> to query high-volume mining data in plain English; reached <b>~85% SQL accuracy</b> on a benchmark set and cut ad-hoc data requests by <b>~40%</b>.</li>
+              <li>Designed and delivered RAG pipelines and agentic evaluation workflows, using LLM-as-Judge to auto-score <b>500+ responses per release</b> and cut manual review effort by <b>~60%</b>.</li>
+              <li>Built end-to-end, production-ready AI pipelines covering data processing, model inference and automated evaluation; deployed on AWS (EC2, S3, IAM).</li>
+              <li>Developed scalable PySpark ETL pipelines on Databricks processing <b>10M+ records daily</b> to supply clean, reliable data to GenAI and analytics applications.</li>
+              <li>Built forecasting models in Python and PySpark, improving forecast accuracy by <b>~15%</b> over the previous baseline.</li>
+            </ul>
+            <ul class="chips"><li>LangChain</li><li>LangGraph</li><li>Databricks</li><li>PySpark</li><li>AWS</li><li>RAG</li></ul>
+          </article>
+        </li>
+        <li class="reveal">
+          <div class="tl-dot"></div>
+          <article class="card">
+            <div class="tl-head"><h3>Data Engineer · LTM (formerly LTIMindtree)</h3><span class="when">Sep 2023 – Sep 2025 · Pune</span></div>
+            <ul>
+              <li>Fine-tuned LLMs on AWS SageMaker and GCP Vertex AI for domain-specific Generative AI use cases.</li>
+              <li>Built Text-to-Query features in Streamlit, enabling non-technical users to query data in natural language.</li>
+              <li>Migrated <b>20+ legacy SAS workflows</b> to PySpark on Databricks, cutting job runtimes by <b>~50%</b> and improving reliability.</li>
+              <li>Built scalable ETL pipelines in Python, SQL and Databricks to deliver clean, analysis-ready data for reporting and analytics.</li>
+            </ul>
+            <ul class="chips"><li>SageMaker</li><li>Vertex AI</li><li>Streamlit</li><li>PySpark</li><li>SQL</li></ul>
+          </article>
+        </li>
+        <li class="reveal">
+          <div class="tl-dot"></div>
+          <article class="card">
+            <div class="tl-head"><h3>B.Tech, Civil Engineering · CGPA 9.8 / 10</h3><span class="when">Jul 2018 – Aug 2022</span></div>
+            <p>SKN Sinhgad College of Engineering, Pandharpur, Maharashtra. Before that: HSC, Maharashtra State Board, Pune (77.78%).</p>
+          </article>
+        </li>
+      </ol>
     </div>
-    <p style="margin-top:16px"><a href="https://github.com/rahul21chavan?tab=repositories" target="_blank" rel="noopener">See all repositories on GitHub →</a></p>
   </section>
-<section class="view" id="case-studies">
-    <h2>Case Studies</h2>
-    <div class="card"><h3><a href="case-studies/sas-to-pyspark.html">Migrating SAS to PySpark: three small tools instead of one big translator</a></h3><div class="m">SAS · PySpark · Databricks · Gemini</div>
-      How I split a legacy migration into inventory, lineage and conversion, and why the converter uses rules first and an LLM second.</div>
-    <div class="card"><h3><a href="case-studies/databricks-azure-ai-foundry.html">Calling Azure AI Foundry agents from a Databricks Job</a></h3><div class="m">Databricks · Azure AI Foundry · Python</div>
-      A tested pattern for putting an LLM step inside a data pipeline: thin notebooks, a reusable client, retries and CI.</div>
-  </section>
-<section class="view" id="skills">
-    <h2>Technical Skills</h2>
-    <div class="skillgrid">
-      <div class="card"><h3>Generative AI &amp; LLMs</h3><ul class="chips"><li>RAG Pipelines</li><li>Text-to-SQL</li><li>LLM Fine-tuning</li><li>LLM-as-Judge</li><li>Agentic AI</li><li>Chatbots</li></ul></div>
-      <div class="card"><h3>Frameworks</h3><ul class="chips"><li>LangChain</li><li>LangGraph</li><li>PyTorch</li><li>Streamlit</li></ul></div>
-      <div class="card"><h3>Cloud &amp; AI Platforms</h3><ul class="chips"><li>AWS Bedrock</li><li>SageMaker</li><li>Lambda</li><li>EC2</li><li>S3</li><li>Glue</li><li>IAM</li><li>Azure AI Foundry</li><li>ADF</li><li>ADLS</li><li>Azure OCR</li><li>GCP Vertex AI</li></ul></div>
-      <div class="card"><h3>Data Engineering</h3><ul class="chips"><li>PySpark</li><li>Apache Spark</li><li>Databricks</li><li>ETL / ELT</li><li>Data Lake</li><li>Data Warehousing</li></ul></div>
-      <div class="card"><h3>Languages &amp; Libraries</h3><ul class="chips"><li>Python</li><li>SQL</li><li>Pandas</li><li>NumPy</li></ul></div>
-      <div class="card"><h3>ML &amp; Analytics</h3><ul class="chips"><li>Forecasting</li><li>Predictive Modelling</li><li>Databricks AI/BI Dashboards</li><li>Amazon QuickSight</li></ul></div>
+
+  <!-- PROJECTS -->
+  <section class="section" id="projects">
+    <div class="container">
+      <header class="sec-head reveal"><p class="kicker">03 · Projects</p><h2>Things I've built</h2></header>
+      <h3 class="sub-h reveal">At work</h3>
+      <div class="grid work" id="work-grid"></div>
+
+      <div class="proj-head reveal">
+        <h3 class="sub-h">Open source on GitHub</h3>
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button type="button" class="filter active" data-f="all" aria-pressed="true">All</button>
+          <button type="button" class="filter" data-f="genai" aria-pressed="false">GenAI &amp; LLMs</button>
+          <button type="button" class="filter" data-f="data" aria-pressed="false">Data engineering</button>
+          <button type="button" class="filter" data-f="learning" aria-pressed="false">Learning</button>
+        </div>
+      </div>
+      <div class="grid repos" id="repo-grid" aria-live="polite"></div>
+      <p class="more reveal"><a href="https://github.com/rahul21chavan?tab=repositories" target="_blank" rel="noopener">See all repositories on GitHub →</a></p>
     </div>
   </section>
-<section class="view" id="certs">
-    <h2>Certifications</h2>
-    <div class="certs">
-      <div class="cert"><i>🏅</i><div><b>Generative AI Engineer Associate</b><span>Databricks Certified</span></div></div>
-      <div class="cert"><i>🏅</i><div><b>Generative AI Professional</b><span>Oracle Cloud Infrastructure · Earned Jun 2024 · Expired Jun 2026</span></div></div>
-      <div class="cert"><i>🏅</i><div><b>Data Engineer – Associate</b><span>AWS Certified · Valid until Oct 2027</span></div></div>
-      <div class="cert"><i>🏅</i><div><b>Data Engineer Associate</b><span>Databricks Certified · Earned Sep 2024 · Expired Sep 2026</span></div></div>
+
+  <!-- CASE STUDIES -->
+  <section class="section alt" id="case-studies">
+    <div class="container">
+      <header class="sec-head reveal"><p class="kicker">04 · Case studies</p><h2>How I approach problems</h2></header>
+      <div class="grid cases" id="case-grid"></div>
     </div>
   </section>
-<section class="view center" id="education">
-    <h2>Education</h2>
-    <div class="card"><h3>B.Tech, Civil Engineering · CGPA 9.8 / 10</h3>
-      <div class="m">SKN Sinhgad College of Engineering, Pandharpur, Maharashtra · Jul 2018 – Aug 2022</div></div>
-    <div class="card"><h3>Higher Secondary Certificate (HSC) · 77.78%</h3>
-      <div class="m">Maharashtra State Board, Pune · Jun 2017 – Jun 2018</div></div>
-  </section>
-<section class="view center" id="contact">
-    <h2>Contact</h2>
-    <div class="contact">
-      <div class="card"><b>Email</b><a href="mailto:rcchavan663@gmail.com">rcchavan663@gmail.com</a></div>
-      <div class="card"><b>Phone</b><a href="tel:+918554938009">+91 85549 38009</a></div>
-      <div class="card"><b>LinkedIn</b><a href="https://linkedin.com/in/rahulchavan01" target="_blank" rel="noopener">linkedin.com/in/rahulchavan01</a></div>
-      <div class="card"><b>GitHub</b><a href="https://github.com/rahul21chavan" target="_blank" rel="noopener">github.com/rahul21chavan</a></div>
-      <div class="card"><b>Location</b>Pune, Maharashtra, India</div>
+
+  <!-- SKILLS -->
+  <section class="section" id="skills">
+    <div class="container">
+      <header class="sec-head reveal"><p class="kicker">05 · Skills</p><h2>Tools of the trade</h2></header>
+      <div class="skills">
+        <article class="card reveal"><h3>Generative AI &amp; LLMs</h3><ul class="chips"><li>RAG Pipelines</li><li>Text-to-SQL</li><li>LLM Fine-tuning</li><li>LLM-as-Judge</li><li>Agentic AI</li><li>Chatbots</li></ul></article>
+        <article class="card reveal"><h3>Frameworks</h3><ul class="chips"><li>LangChain</li><li>LangGraph</li><li>PyTorch</li><li>Streamlit</li></ul></article>
+        <article class="card reveal"><h3>Cloud &amp; AI Platforms</h3><ul class="chips"><li>AWS Bedrock</li><li>SageMaker</li><li>Lambda</li><li>EC2</li><li>S3</li><li>Glue</li><li>IAM</li><li>Azure AI Foundry</li><li>ADF</li><li>ADLS</li><li>Azure OCR</li><li>GCP Vertex AI</li></ul></article>
+        <article class="card reveal"><h3>Data Engineering</h3><ul class="chips"><li>PySpark</li><li>Apache Spark</li><li>Databricks</li><li>ETL / ELT</li><li>Data Lake</li><li>Data Warehousing</li></ul></article>
+        <article class="card reveal"><h3>Languages &amp; Libraries</h3><ul class="chips"><li>Python</li><li>SQL</li><li>Pandas</li><li>NumPy</li></ul></article>
+        <article class="card reveal"><h3>ML &amp; Analytics</h3><ul class="chips"><li>Forecasting</li><li>Predictive Modelling</li><li>Databricks AI/BI Dashboards</li><li>Amazon QuickSight</li></ul></article>
+      </div>
+
+      <h3 class="sub-h reveal">Certifications</h3>
+      <ul class="certs">
+        <li class="cert reveal"><span class="badge-ic" aria-hidden="true">DB</span><div><b>Generative AI Engineer Associate</b><span>Databricks Certified</span></div></li>
+        <li class="cert reveal"><span class="badge-ic" aria-hidden="true">AWS</span><div><b>Data Engineer – Associate</b><span>AWS Certified · Valid until Oct 2027</span></div></li>
+        <li class="cert reveal"><span class="badge-ic" aria-hidden="true">OCI</span><div><b>Generative AI Professional</b><span>Oracle Cloud Infrastructure · Earned Jun 2024 · Expired Jun 2026</span></div></li>
+        <li class="cert reveal"><span class="badge-ic" aria-hidden="true">DB</span><div><b>Data Engineer Associate</b><span>Databricks Certified · Earned Sep 2024 · Expired Sep 2026</span></div></li>
+      </ul>
     </div>
-    <p style="margin-top:22px"><a class="btn primary" href="Rahul_Chavan_AI_Engineer_CV.pdf" download>⬇ Download my CV (PDF)</a></p>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact-sec" id="contact">
+    <div class="container">
+      <div class="contact-card reveal">
+        <p class="kicker">06 · Contact</p>
+        <h2>Let's build something useful</h2>
+        <p>I'm open to Data Scientist and AI Engineer roles in Generative AI, LLMs, RAG and agentic systems.</p>
+        <div class="contact-actions">
+          <button class="btn primary copy" type="button" data-copy="rcchavan663@gmail.com">rcchavan663@gmail.com <span class="copy-tip">Copy</span></button>
+          <a class="btn ghost" href="tel:+918554938009">+91 85549 38009</a>
+          <a class="btn ghost" href="https://linkedin.com/in/rahulchavan01" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn ghost" href="https://github.com/rahul21chavan" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn ghost" href="Rahul_Chavan_AI_Engineer_CV.pdf" download>Download CV</a>
+        </div>
+      </div>
+    </div>
   </section>
 </main>
-<footer>© 2026 Rahul Chavan · Built with HTML &amp; CSS · Hosted on GitHub Pages</footer>
-<script>
-(function(){
-  var views=[].slice.call(document.querySelectorAll('.view')), links=[].slice.call(document.querySelectorAll('#menu a'));
-  var titles={home:'Rahul Chavan – AI Engineer | Generative AI, LLMs, RAG'}, base=' – Rahul Chavan';
-  var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function countUp(){
-    document.querySelectorAll('.metric b').forEach(function(el){
-      var n=+el.dataset.n, p=el.dataset.p||'', s=el.dataset.s||'';
-      if(rm){el.textContent=p+n+s;return;}
-      var t0=null; (function f(t){ if(!t0)t0=t; var k=Math.min((t-t0)/900,1), v=Math.round(n*(1-Math.pow(1-k,3))); el.textContent=p+v+s; if(k<1)requestAnimationFrame(f); })(performance.now());
-    });
-  }
-  function show(id){
-    if(!id||!document.getElementById(id)) id='home';
-    views.forEach(function(v){ var on=v.id===id; v.hidden=!on; v.classList.remove('enter'); if(on&&!rm){void v.offsetWidth; v.classList.add('enter');} });
-    links.forEach(function(a){ var on=a.getAttribute('href')==='#'+id; if(on){a.setAttribute('aria-current','page');} else a.removeAttribute('aria-current'); });
-    var h=document.querySelector('#'+id+' h2'); document.title=id==='home'?titles.home:((h?h.textContent:id)+base);
-    window.scrollTo(0,0);
-    if(id==='home') countUp();
-  }
-  window.addEventListener('hashchange',function(){show(location.hash.slice(1));});
-  show(location.hash.slice(1));
-  window.addEventListener('load',function(){ setTimeout(function(){window.scrollTo(0,0);},0); });
 
-  /* rotating role line */
-  var phrases=['Generative AI and LLM systems','RAG pipelines with LLM-as-Judge evaluation','Text-to-SQL for business users','Agentic workflows on Databricks and AWS','PySpark data pipelines at scale'];
-  var rot=document.getElementById('rotator'), i=0;
-  if(!rm) setInterval(function(){ rot.classList.add('out'); setTimeout(function(){ i=(i+1)%phrases.length; rot.textContent=phrases[i]; rot.classList.remove('out'); },350); },2800);
-
-  /* pipeline packets */
-  var pk=[].slice.call(document.querySelectorAll('.pk')), st=[].slice.call(document.querySelectorAll('.st')), xs=[60,220,380,540];
-  function place(t){
-    var lit=[false,false,false,false];
-    pk.forEach(function(c,k){ var ph=((t/5200)+k/pk.length)%1, x=60+480*ph; c.setAttribute('cx',x); xs.forEach(function(sx,j){ if(Math.abs(x-sx)<16)lit[j]=true; }); });
-    st.forEach(function(s,j){ s.classList.toggle('on',lit[j]); });
-  }
-  if(rm){ pk.forEach(function(c,k){c.setAttribute('cx',[140,300,460][k]);}); } else { (function loop(t){ place(t); requestAnimationFrame(loop); })(0); }
-
-  /* three-line menu */
-  var burger=document.getElementById('burger'), menu=document.getElementById('menu'), scrim=document.getElementById('scrim');
-  function setMenu(open){ menu.classList.toggle('open',open); scrim.hidden=!open; burger.setAttribute('aria-expanded',open); burger.setAttribute('aria-label',open?'Close menu':'Open menu'); if(open){ var f=menu.querySelector('a[aria-current]')||menu.querySelector('a'); setTimeout(function(){f.focus({preventScroll:true});},120);} }
-  burger.addEventListener('click',function(){ setMenu(!menu.classList.contains('open')); });
-  scrim.addEventListener('click',function(){ setMenu(false); });
-  links.forEach(function(a){ a.addEventListener('click',function(){ setMenu(false); }); });
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&menu.classList.contains('open')){ setMenu(false); burger.focus(); } });
-
-  /* theme */
-  var root=document.documentElement, btn=document.getElementById('theme'), saved=null;
-  try{ saved=localStorage.getItem('theme'); }catch(e){}
-  var dark=saved?saved==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;
-  function apply(){ root.setAttribute('data-theme',dark?'dark':'light'); }
-  apply();
-  btn.addEventListener('click',function(){ dark=!dark; apply(); try{localStorage.setItem('theme',dark?'dark':'light');}catch(e){} });
-})();
-</script>
+<footer class="footer">
+  <p>© <span id="year">2026</span> Rahul Chavan · Hand-built with HTML, CSS &amp; vanilla JS · Hosted on GitHub Pages</p>
+  <a href="#home" class="to-top" aria-label="Back to top">↑</a>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </body>
 </html>
